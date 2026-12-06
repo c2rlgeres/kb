@@ -1,0 +1,28 @@
+{
+  "name": "kb",
+  "version": "1.0.0",
+  "description": "Semantic-note knowledge base: standalone CLI + OpenCode plugin (kb tools + agent recall).",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts"
+    },
+    "./server": {
+      "import": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src",
+    "kb.py"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "knowledge-base",
+    "semantic-search",
+    "recall",
+    "llm"
+  ],
+  "peerDependencies": {}
+}
