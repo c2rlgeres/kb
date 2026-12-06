@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Semantic-note knowledge base: standalone CLI + OpenCode plugin (kb tools + agent recall).",
   "type": "module",
-  "license": "MIT",
+  "license": "BSD-3-Clause",
   "exports": {
     ".": {
       "import": "./src/index.ts"

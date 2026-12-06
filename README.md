@@ -116,6 +116,10 @@ format does not measurably change agent decisions — bare `<li>` lists kept.
 
 - MCP server front-end over the same CLI (for mcpfs experiments).
 
+## License
+
+BSD-3-Clause — see [LICENSE.md](LICENSE.md).
+
 ## Development
 
 ```sh
