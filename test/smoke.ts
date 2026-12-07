@@ -104,13 +104,19 @@ function embeddingsAvailable(dir) {
 }
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kb-smoke-"));
-const notes = path.join(dir, "notes.md");
-const db = path.join(dir, "kb.db");
+let notes = path.join(dir, "notes.md");
+let db = path.join(dir, "kb.db");
 function storeFlags() {
   return ["--notes", notes, "--db", db];
 }
-/** Point the plugin's spawned CLI at the temp store (the plugin inherits env). */
+/** Point the plugin's spawned CLI at a FRESH temp store (the plugin inherits
+ *  env). Each recall test gets its own store so notes seeded by earlier tests
+ *  cannot leak into its match set (test 4 once failed on "Recall: 2 notes"
+ *  because test 3's qbittorrent note scored 0.72 against a networking query). */
 function useTempStore() {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "kb-smoke-"));
+  notes = path.join(d, "notes.md");
+  db = path.join(d, "kb.db");
   process.env.KB_NOTES = notes;
   process.env.KB_DB = db;
 }
